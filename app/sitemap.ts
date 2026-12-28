@@ -13,6 +13,7 @@ const staticRoutes = [
   "/clinical-focus",
   "/biportal-endoscopic-spine-surgery",
   "/articles/lumbar-spinal-stenosis-biportal-endoscopic-decompression",
+  "/articles/degenerative-cervical-myelopathy-recognition-treatment",
   "/endoscopic-lumbar-fusion-ube-tlif",
   "/revision-endoscopic-spine-surgery",
   "/casebank",
