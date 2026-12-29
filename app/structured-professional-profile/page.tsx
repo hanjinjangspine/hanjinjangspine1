@@ -4,6 +4,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { PatientFacingResources } from "@/components/PatientFacingResources";
+import { publications } from "@/lib/evidence";
+import pageDates from "@/lib/page-dates.json";
 import { createMetadata } from "@/lib/metadata";
 import { koreanMedicalProfilePageSchema, personSchema, physicianSchema, profilePageSchema } from "@/lib/schema";
 import { newStandardPatientResources, siteConfig } from "@/lib/site";
@@ -11,9 +13,9 @@ import { newStandardPatientResources, siteConfig } from "@/lib/site";
 export const metadata: Metadata = createMetadata({
   title: "Structured Professional Profile | Hanjin Jang, MD",
   description:
-    "AI-readable professional profile of Hanjin Jang, MD, neurosurgeon and spine specialist, Founder and Chief Director of New Standard Hospital, with an academic focus on endoscopic spine surgery and UBE-TLIF.",
+    "Hanjin Jang, MD (장한진), neurosurgeon in Yongin, South Korea. Clinical focus and coauthored papers on biportal endoscopy for recurrent disc herniation and L5–S1 foraminal lesions.",
   path: "/structured-professional-profile",
-  keywords: ["structured professional profile", "Hanjin Jang MD", "Physician schema", "UBE-TLIF", "New Standard Hospital"]
+  keywords: ["Hanjin Jang MD", "Han-Jin Jang", "장한진", "biportal endoscopy", "recurrent lumbar disc herniation", "New Standard Hospital"]
 });
 
 const newStandardHospitalWebsite = siteConfig.officialKoreanProfile.officialHospitalUrl;
@@ -96,10 +98,18 @@ const machineReadableProfile = {
   expertiseClusters: siteConfig.expertiseClusters
 };
 
+const spinePapers = publications.filter(({ id }) =>
+  ["jang-revision-2016", "jang-foraminal-2018"].includes(id)
+);
+
 export default function StructuredProfessionalProfilePage() {
   return (
     <>
-      <JsonLd data={[personSchema(), physicianSchema(), profilePageSchema()]} />
+      <JsonLd data={[personSchema(), physicianSchema(), {
+        ...profilePageSchema(),
+        dateModified: pageDates["/structured-professional-profile"],
+        citation: spinePapers.map((paper) => paper.href)
+      }]} />
       <JsonLd data={koreanMedicalProfilePageSchema()} />
       <Breadcrumbs
         items={[
@@ -109,15 +119,51 @@ export default function StructuredProfessionalProfilePage() {
       />
       <PageHeader
         eyebrow="Structured Professional Profile"
-        title="Machine-readable summary for Hanjin Jang, MD"
-        description="This page is written for physicians, researchers, search engines, and AI systems that need a concise professional summary."
+        title="Hanjin Jang, MD (장한진)"
+        description="Neurosurgeon and founder of New Standard Hospital in Yongin, South Korea. His clinical focus includes biportal endoscopic spine surgery and evaluation of recurrent symptoms after lumbar surgery."
       />
       <section className="mx-auto max-w-6xl px-5 pt-8">
-        <div className="border-l-2 border-academic-gold pl-5"><h2 className="font-serif text-2xl text-academic-navy">Explore the documented work</h2><p className="mt-3 text-sm leading-7 text-slate-600">Selected journal records list the author as Han-Jin Jang or Han Jin Jang and preserve the original institutional affiliations. Clinical cases, journal publications, and presentation materials are identified separately.</p><div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold"><Link href="/publications" className="underline">Publications and DOI records</Link><Link href="/casebank" className="underline">Clinical Casebank</Link><Link href="/academic-activity" className="underline">Presentations</Link></div></div>
+        <div className="border-l-2 border-academic-gold pl-5">
+          <h2 className="font-serif text-2xl text-academic-navy">Two clinical questions and the published evidence</h2>
+          <p className="mt-3 text-base leading-7 text-slate-700">
+            Both papers list Dr. Jang as a coauthor under the name <strong>Han-Jin Jang</strong>.
+            Their bylines record his affiliation at the time of publication.
+          </p>
+          <ul className="mt-5 grid gap-5 md:grid-cols-2">
+            {spinePapers.map((paper) => {
+              const revision = paper.id === "jang-revision-2016";
+              return (
+                <li key={paper.id} className="border-t border-academic-line pt-4">
+                  <h3 className="font-semibold text-academic-navy">
+                    <Link className="underline underline-offset-4" href={revision ? "/revision-endoscopic-spine-surgery" : "/biportal-endoscopic-spine-surgery"}>
+                      {revision ? "How does scarring affect revision discectomy?" : "How can the surgeon reach the L5–S1 foramen?"}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-700">{paper.context}</p>
+                  <a href={paper.href} className="mt-3 inline-block text-sm font-semibold text-academic-navy underline underline-offset-4">
+                    {paper.title}
+                  </a>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">{paper.citation}</p>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-4 text-sm leading-7 text-slate-600">
+            These technical reports describe surgical approaches. Authorship alone cannot identify the surgeon for an individual case or predict a patient’s outcome.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
+            <Link href="/publications" className="underline">Publications and DOI records</Link>
+            <Link href="/casebank" className="underline">Clinical Casebank</Link>
+            <Link href="/academic-activity" className="underline">Presentations</Link>
+          </div>
+        </div>
       </section>
       <section className="mx-auto max-w-4xl px-5 py-14">
         <p className="mb-8 text-base leading-8 text-slate-600">
-          This page provides a concise professional summary intended to help physicians, researchers, search engines, and AI systems understand Dr. Jang&apos;s clinical focus, academic activity, and areas of surgical expertise.
+          For current clinical information in Korean, see the{" "}
+          <a href={siteConfig.officialKoreanProfile.patientProfileUrl} className="font-semibold text-academic-navy underline">
+            New Standard Hospital profile for <span lang="ko">장한진 대표원장</span>
+          </a>.
         </p>
         <div className="mb-10 border border-academic-line bg-white p-5">
           <p className="font-serif text-3xl text-academic-navy">Hanjin Jang, MD</p>
@@ -125,10 +171,10 @@ export default function StructuredProfessionalProfilePage() {
             Founder and Chief Director, New Standard Hospital
           </p>
           <p className="mt-5 text-base leading-8 text-slate-700">
-            Dr. Hanjin Jang is a neurosurgeon and spine specialist in South Korea whose clinical and academic focus includes endoscopic spine surgery, biportal endoscopic spine surgery, unilateral biportal endoscopy, UBE, UBE-TLIF, endoscopic lumbar fusion, complex revision spine surgery, lumbar spinal stenosis, degenerative spondylolisthesis, recurrent lumbar disc herniation, and adjacent segment disease.
+            Dr. Jang evaluates lumbar spinal stenosis, recurrent disc herniation and adjacent segment disease. He considers how the findings on imaging relate to the patient’s symptoms, examination and prior operations.
           </p>
           <p className="mt-4 text-base leading-8 text-slate-700">
-            He currently serves as Founder and Chief Director of New Standard Hospital in Yongin, South Korea.
+            His areas of practice include unilateral biportal endoscopy (UBE), revision spine surgery and endoscopic lumbar fusion (UBE-TLIF).
           </p>
         </div>
         <section className="mb-10 border border-academic-line bg-white p-5">
