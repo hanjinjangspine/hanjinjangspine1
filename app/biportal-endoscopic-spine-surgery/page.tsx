@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { PatientGuideLinks } from "@/components/PatientGuideLinks";
 import { biportalFaqs, biportalSections } from "@/lib/content";
+import pageDates from "@/lib/page-dates.json";
 import { createMetadata } from "@/lib/metadata";
 import { articleSchema } from "@/lib/schema";
 
@@ -20,16 +21,22 @@ export const metadata: Metadata = createMetadata({
   type: "article"
 });
 
+const paperUrl = "https://pubmed.ncbi.nlm.nih.gov/29879787/";
+
 export default function BiportalEndoscopyPage() {
   return (
     <>
       <JsonLd
-        data={articleSchema({
-          title: "Biportal Endoscopic Spine Surgery",
-          description:
-            "Physician-authored academic overview of biportal endoscopic spine surgery, UBE anatomy, visualization, applications, limitations, and risks.",
-          path: "/biportal-endoscopic-spine-surgery"
-        })}
+        data={{
+          ...articleSchema({
+            title: "Biportal Endoscopic Spine Surgery",
+            description:
+              "Physician-authored academic overview of biportal endoscopic spine surgery, UBE anatomy, visualization, applications, limitations, and risks.",
+            path: "/biportal-endoscopic-spine-surgery",
+            dateModified: pageDates["/biportal-endoscopic-spine-surgery"]
+          }),
+          citation: [paperUrl]
+        }}
       />
       <Breadcrumbs
         items={[
@@ -41,7 +48,17 @@ export default function BiportalEndoscopyPage() {
         eyebrow="Technique Overview"
         title="Biportal Endoscopic Spine Surgery"
         description="An academic explanation of the two-portal endoscopic platform, anatomical orientation, irrigation, visualization, applications, and limitations."
-      />
+      >
+        <div className="border-l-2 border-academic-gold pl-4 text-sm leading-6 text-slate-700">
+          <h2 className="font-semibold text-academic-navy">Biportal access to the L5–S1 foramen</h2>
+          <p className="mt-2">The depth and angle of the L5–S1 foramen can make the exiting nerve root difficult to reach. The 2018 technical note describes a biportal approach to this specific anatomy. It does not compare outcomes across surgical techniques.</p>
+          <p className="mt-3">
+            <Link href="/structured-professional-profile" className="font-semibold underline underline-offset-4">Hanjin Jang, MD</Link>
+            {" "}is listed as a coauthor (Han-Jin Jang) on{" "}
+            <a href={paperUrl} className="underline underline-offset-4">L5–S1 foraminal lesions · Asian Spine J, 2018</a>.
+          </p>
+        </div>
+      </PageHeader>
       <ArticleSections sections={biportalSections} />
       <section className="mx-auto max-w-3xl px-5 pb-4">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-academic-gold">Related operative concepts</p>
