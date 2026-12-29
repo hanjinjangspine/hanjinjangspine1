@@ -54,7 +54,34 @@ export const evidenceReferences: EvidenceReference[] = [
     limitation: "Use alongside the cited source and individual clinical assessment. It is not a study of the cases presented on this site."
   }
 ];
-export const publications = evidenceReferences.filter((item) => item.authorRecord);
+// Authored papers that are not cited by a Casebank entry stay out of the Evidence Library list.
+const foraminalPaper2018: EvidenceReference = {
+  id: "jang-foraminal-2018",
+  title: "Biportal Endoscopic Spine Surgery for Various Foraminal Lesions at the Lumbosacral Lesion",
+  citation: "Choi DJ, Kim JE, Jung JT, Kim YS, Jang HJ, Yoo B, Kang IH. Asian Spine J. 2018;12(3):569–573.",
+  href: "https://pubmed.ncbi.nlm.nih.gov/29879787/",
+  doi: "10.4184/asj.2018.12.3.569", kind: "Coauthored publication · technical note",
+  authorRecord: "The indexed author list includes Han-Jin Jang, with a Barun Hospital, Jinju affiliation.",
+  authorship: "Han-Jin Jang is fifth in the seven-author byline. Ju-Eun Kim is the corresponding author. Author order does not establish a specific CRediT contribution or the operator of an individual case.",
+  context: "A published technical note on biportal endoscopic decompression of foraminal lesions at L5–S1.",
+  limitation: "A technical note, not a comparative outcome study. It does not validate outcomes in the cases on this website."
+};
+const encephalopathyReport2012: EvidenceReference = {
+  id: "jang-encephalopathy-2012",
+  title: "Atypical Metronidazole-Induced Encephalopathy in Anaerobic Brain Abscess",
+  citation: "Jang HJ, Sim SY, Lee JY, Bang JH. J Korean Neurosurg Soc. 2012;52(3):273–276.",
+  href: "https://pubmed.ncbi.nlm.nih.gov/23115678/",
+  doi: "10.3340/jkns.2012.52.3.273", kind: "Coauthored publication · case report",
+  authorRecord: "The indexed author list includes Han Jin Jang, Department of Neurosurgery, National Medical Center, Seoul.",
+  authorship: "Han Jin Jang is the first-listed author of this four-author paper. Sook Young Sim is the corresponding author. Specific CRediT contribution categories are not assigned here.",
+  context: "A case report of an uncommon drug-related encephalopathy during treatment of a brain abscess.",
+  limitation: "A single neurosurgical case report. It is not a spine surgery paper."
+};
+export const publications = [
+  foraminalPaper2018,
+  ...evidenceReferences.filter((item) => item.authorRecord),
+  encephalopathyReport2012
+];
 export function getEvidence(ids: readonly string[]) {
   return evidenceReferences.filter((item) => ids.includes(item.id));
 }
