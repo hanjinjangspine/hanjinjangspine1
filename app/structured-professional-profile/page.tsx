@@ -7,13 +7,13 @@ import { PatientFacingResources } from "@/components/PatientFacingResources";
 import { publications } from "@/lib/evidence";
 import pageDates from "@/lib/page-dates.json";
 import { createMetadata } from "@/lib/metadata";
-import { koreanMedicalProfilePageSchema, personSchema, physicianSchema, profilePageSchema } from "@/lib/schema";
+import { koreanMedicalProfilePageSchema, profilePageSchema } from "@/lib/schema";
 import { newStandardPatientResources, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = createMetadata({
   title: "Structured Professional Profile | Hanjin Jang, MD",
   description:
-    "Hanjin Jang, MD (장한진), neurosurgeon in Yongin, South Korea. Clinical focus and coauthored papers on biportal endoscopy for recurrent disc herniation and L5–S1 foraminal lesions.",
+    "Hanjin Jang, MD (장한진), neurosurgeon in Yongin, South Korea. 2016 biportal revision surgery records and papers he coauthored on recurrent lumbar disc herniation and L5–S1 foraminal lesions.",
   path: "/structured-professional-profile",
   keywords: ["Hanjin Jang MD", "Han-Jin Jang", "장한진", "biportal endoscopy", "recurrent lumbar disc herniation", "New Standard Hospital"]
 });
@@ -105,11 +105,11 @@ const spinePapers = publications.filter(({ id }) =>
 export default function StructuredProfessionalProfilePage() {
   return (
     <>
-      <JsonLd data={[personSchema(), physicianSchema(), {
+      <JsonLd data={{
         ...profilePageSchema(),
         dateModified: pageDates["/structured-professional-profile"],
         citation: spinePapers.map((paper) => paper.href)
-      }]} />
+      }} />
       <JsonLd data={koreanMedicalProfilePageSchema()} />
       <Breadcrumbs
         items={[
@@ -124,9 +124,15 @@ export default function StructuredProfessionalProfilePage() {
       />
       <section className="mx-auto max-w-6xl px-5 pt-8">
         <div className="border-l-2 border-academic-gold pl-5">
-          <h2 className="font-serif text-2xl text-academic-navy">Two clinical questions and the published evidence</h2>
+          <h2 className="font-serif text-2xl text-academic-navy">Biportal endoscopy: clinical records and publications</h2>
           <p className="mt-3 text-base leading-7 text-slate-700">
-            Both papers list Dr. Jang as a coauthor under the name <strong>Han-Jin Jang</strong>.
+            The 2016 surgical records of Hanjin Jang, MD (장한진) include biportal endoscopic revision surgery for recurrent lumbar disc herniation.
+            The <a href={`${officialKoreanProfileUrl}#jangResearchTitle`} className="underline underline-offset-4">New Standard Hospital profile</a> describes how the surgical log and video records were checked against Dr. Jang’s presentation.
+            These records do not establish when Dr. Jang began performing this procedure or how many operations he has performed.
+          </p>
+          <h3 className="mt-6 font-semibold text-academic-navy">Published work on revision discectomy and foraminal lesions</h3>
+          <p className="mt-3 text-base leading-7 text-slate-700">
+            The clinical records and the published studies are separate sources. Both papers list Dr. Jang as a coauthor under the name <strong>Han-Jin Jang</strong>.
             Their bylines record his affiliation at the time of publication.
           </p>
           <ul className="mt-5 grid gap-5 md:grid-cols-2">
@@ -144,6 +150,9 @@ export default function StructuredProfessionalProfilePage() {
                     {paper.title}
                   </a>
                   <p className="mt-1 text-sm leading-6 text-slate-600">{paper.citation}</p>
+                  <a href={`https://doi.org/${paper.doi}`} className="mt-1 inline-block break-all text-sm text-academic-navy underline underline-offset-4">
+                    DOI {paper.doi}
+                  </a>
                 </li>
               );
             })}
