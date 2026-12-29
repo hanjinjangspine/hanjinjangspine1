@@ -19,7 +19,6 @@ const newStandardHospitalAddress = {
   addressRegion: "Gyeonggi-do",
   addressCountry: "Republic of Korea"
 };
-const relatedOfficialUrls = [newStandardHospitalUrl, officialKoreanProfileUrl, newStandardSpineCenterUrl];
 const professionalExpertise = [...siteConfig.expertiseTerms];
 const schemaKnowsAbout = [
   "Biportal endoscopic spine surgery",
@@ -116,7 +115,7 @@ const worksForOrganizations = [
     name: siteConfig.institution,
     url: newStandardHospitalUrl,
     address: newStandardHospitalAddress,
-    sameAs: relatedOfficialUrls
+    sameAs: [newStandardHospitalUrl]
   }
 ];
 
@@ -140,7 +139,7 @@ export function organizationSchema() {
     medicalSpecialty: ["Neurosurgery", "Spine Surgery", "Endoscopic Spine Surgery"],
     knowsAbout: professionalExpertise,
     url: newStandardHospitalUrl,
-    sameAs: relatedOfficialUrls
+    sameAs: [newStandardHospitalUrl]
   };
 }
 
@@ -207,7 +206,7 @@ export function physicianSchema() {
       }
     ],
     url: personalWebsiteUrl,
-    sameAs: relatedOfficialUrls
+    sameAs: [officialKoreanProfileUrl]
   };
 }
 
@@ -269,8 +268,7 @@ export function websiteSchema() {
     },
     about: {
       "@id": physicianProfileId
-    },
-    sameAs: relatedOfficialUrls
+    }
   };
 }
 
