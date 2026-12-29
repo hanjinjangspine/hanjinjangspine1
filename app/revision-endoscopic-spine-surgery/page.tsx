@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { PatientFacingResources } from "@/components/PatientFacingResources";
 import { revisionFaqs, revisionSections } from "@/lib/content";
+import { publications } from "@/lib/evidence";
 import pageDates from "@/lib/page-dates.json";
 import { createMetadata } from "@/lib/metadata";
 import { articleSchema } from "@/lib/schema";
@@ -16,15 +17,16 @@ import { getNewStandardPatientResources } from "@/lib/site";
 export const metadata: Metadata = createMetadata({
   title: "Revision Endoscopic Spine Surgery | Hanjin Jang, MD",
   description:
-    "Academic overview of revision endoscopic spine surgery after previous decompression or fusion, including adjacent segment disease, scar tissue, imaging-symptom concordance, decision-making, and educational points.",
+    "Hanjin Jang, MD explains how prior surgery and scar tissue affect evaluation of recurrent lumbar disc herniation. Includes a 2016 technical report he coauthored on biportal revision surgery.",
   path: "/revision-endoscopic-spine-surgery",
   keywords: ["revision endoscopic spine surgery", "revision spine surgery", "adjacent segment disease", "recurrent disc herniation"],
   type: "article"
 });
 
-const paperUrl = "https://pubmed.ncbi.nlm.nih.gov/27583117/";
+const revisionPaper = publications.find(({ id }) => id === "jang-revision-2016");
 
 export default function RevisionEndoscopicSpineSurgeryPage() {
+  if (!revisionPaper) throw new Error("Missing 2016 revision paper in the publication list");
   return (
     <>
       <JsonLd
@@ -36,7 +38,7 @@ export default function RevisionEndoscopicSpineSurgeryPage() {
             path: "/revision-endoscopic-spine-surgery",
             dateModified: pageDates["/revision-endoscopic-spine-surgery"]
           }),
-          citation: [paperUrl]
+          citation: [revisionPaper.href]
         }}
       />
       <Breadcrumbs
@@ -52,11 +54,20 @@ export default function RevisionEndoscopicSpineSurgeryPage() {
       >
         <div className="border-l-2 border-academic-gold pl-4 text-sm leading-6 text-slate-700">
           <h2 className="font-semibold text-academic-navy">Recurrent disc herniation after lumbar surgery</h2>
-          <p className="mt-2">Where does the current nerve compression lie in relation to the previous operation? The 2016 report describes working through scar tissue and preserving stabilizing structures. Choosing a treatment also requires clinical examination and review of prior imaging.</p>
+          <p className="mt-2">
+            Does the nerve compression seen today match the symptoms and the level of the previous operation?
+            Prior imaging and the operative report help answer that question. Scar tissue can obscure the boundary between a nerve root and the surrounding tissue.
+          </p>
           <p className="mt-3">
             <Link href="/structured-professional-profile" className="font-semibold underline underline-offset-4">Hanjin Jang, MD</Link>
-            {" "}is listed as a coauthor (Han-Jin Jang) on{" "}
-            <a href={paperUrl} className="underline underline-offset-4">Recurrent lumbar disc herniation · Clin Orthop Surg, 2016</a>.
+            {" "}summarizes the 2016 records of biportal revision surgery in his professional profile.
+            A separate 2016 technical report describes how to distinguish nerve tissue from scar tissue and preserve the facet joint. Dr. Jang is listed as Han-Jin Jang, the fifth of six authors.
+            The report cannot predict whether an individual patient needs another operation or what the outcome would be.
+          </p>
+          <p className="mt-3">
+            <a href={revisionPaper.href} className="underline underline-offset-4">{revisionPaper.title}</a>
+            {" "}· Clin Orthop Surg, 2016 ·{" "}
+            <a className="break-all underline underline-offset-4" href={`https://doi.org/${revisionPaper.doi}`}>DOI {revisionPaper.doi}</a>
           </p>
         </div>
       </PageHeader>
