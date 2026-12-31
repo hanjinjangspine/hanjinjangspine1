@@ -10,7 +10,7 @@ export type CaseLevels = {
 // a surgical level from a dermatome, an image, a title, or a generic singular noun.
 export const caseLevels: Record<string, CaseLevels> = {
   "Case 01": { treated: null, decompression: null, fusion: [], note: "The source does not name the operated segment(s); the L5 dermatome is not a surgical level." },
-  "Case 02": { treated: ["L4-L5"], decompression: ["L4-L5"], fusion: ["L4-L5"], note: "Decompression and fusion at the same segment count as one treated level." },
+  "Case 02": { treated: ["L3-L4", "L4-L5"], decompression: ["L3-L4", "L4-L5"], fusion: ["L4-L5"], note: "L3-L4 is discectomy alone. Decompression and fusion at L4-L5 count as one treated level." },
   "Case 03": { treated: null, decompression: null, fusion: null, note: "The source says clinically concordant revision level but does not identify the operated segment(s)." },
   "Case 04": { treated: ["L3-L4"], decompression: ["L3-L4"], fusion: ["L3-L4"], construct: ["L3-L4", "L4-L5", "L5-S1"], note: "One new extension-fusion level at L3-L4. The final L3-S1 construct spans three motion segments, including the two previously fused levels; it is not three new fusion levels." },
   "Case 05": { treated: ["C4-C5", "C5-C6"], decompression: ["C4-C5", "C5-C6"], fusion: [], note: "Bilateral decompression through one-sided access at two segments counts as two levels, not four." },

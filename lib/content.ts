@@ -480,27 +480,27 @@ export const educationalCases: CaseExample[] = [
     title: "Degenerative Spondylolisthesis With Left Foot Drop Treated With UBE-TLIF",
     shortTitle: "UBE-TLIF for Degenerative Spondylolisthesis With Foot Drop",
     diagnosis:
-      "Degenerative lumbar spondylolisthesis at L4-L5 with foraminal stenosis and left-sided neurologic deficit.",
-    procedure: "Left-sided UBE-TLIF at L4-L5.",
-    surgicalLevel: "L4-L5.",
+      "Degenerative lumbar spondylolisthesis at L4-L5 with foraminal stenosis, a left-sided down-migrated disc herniation at L3-L4, and left-sided neurologic deficit.",
+    procedure: "Left-sided discectomy at L3-L4 and left-sided UBE-TLIF at L4-L5.",
+    surgicalLevel: "L3-L4 (discectomy) and L4-L5 (UBE-TLIF).",
     clinicalPresentation:
       "The patient presented with severe left leg pain, gait disturbance, and left foot drop. The clinical symptoms were associated with sensory disturbance in the left L4-L5 dermatome and motor weakness involving ankle dorsiflexion and great toe dorsiflexion.",
     neurologicFindings:
       "Preoperative neurologic examination demonstrated left ankle dorsiflexion weakness, approximately grade 3, and left great toe dorsiflexion weakness, approximately grade 3. Sensory disturbance was documented in the left L4-L5 dermatome. Gait disturbance was clinically significant.",
     imagingSummary:
-      "Preoperative lumbar radiographs and MRI demonstrated L4-L5 degenerative spondylolisthesis with foraminal stenosis and neural compression concordant with the patient's left-sided radicular symptoms, sensory disturbance, and foot drop. Dynamic radiographs were reviewed as part of the instability assessment.",
+      "Preoperative lumbar radiographs and MRI demonstrated L4-L5 degenerative spondylolisthesis with foraminal stenosis and neural compression concordant with the patient's left-sided radicular symptoms, sensory disturbance, and foot drop. Dynamic radiographs were reviewed as part of the instability assessment. MRI also showed a left-sided down-migrated disc herniation at L3-L4.",
     surgicalRationale:
-      "The case was considered for fusion because the symptomatic level showed degenerative spondylolisthesis, foraminal stenosis, and neurologic deficit. The surgical objective was to decompress the affected neural structures and stabilize the L4-L5 segment.",
+      "The case was considered for fusion because the symptomatic level showed degenerative spondylolisthesis, foraminal stenosis, and neurologic deficit. The surgical objective was to decompress the affected neural structures and stabilize the L4-L5 segment. The L3-L4 disc herniation was addressed by discectomy without fusion at that level.",
     operativeNoteSummary:
-      "A left-sided UBE-TLIF was performed at L4-L5. The procedure included endoscopic decompression, disc space preparation, interbody fusion, cage placement, and posterior fixation. The operative workflow emphasized clear surgical targeting, efficient decompression, neural protection, and stabilization of the symptomatic segment.",
+      "A left-sided discectomy at L3-L4 and a left-sided UBE-TLIF at L4-L5 were performed. The UBE-TLIF included endoscopic decompression, disc space preparation, interbody fusion, cage placement, and posterior fixation. The operative workflow emphasized clear surgical targeting, efficient decompression, neural protection, and stabilization of the symptomatic segment.",
     operativeTime: "45 minutes.",
     estimatedBloodLoss: "Approximately 200 mL.",
     hospitalStay: "4 days.",
     complications: "No perioperative complication was documented in this educational case summary.",
     postoperativeCourse:
-      "Postoperative neurologic follow-up documented improvement of the left-sided motor deficit from approximately grade 3 to grade 4+. This postoperative course is presented as an observation from this de-identified case only and should not be interpreted as predicting similar recovery in other patients.",
+      "The treating surgeon's case summary recorded improvement of the motor deficit from approximately grade 3 to grade 4+. The muscle group tested and the timing of the postoperative examination were not specified. This postoperative course is presented as an observation from this de-identified case only and should not be interpreted as predicting similar recovery in other patients.",
     postoperativeImagingSummary:
-      "Postoperative radiographs demonstrated L4-L5 interbody fusion and posterior fixation. Postoperative MRI demonstrated decompression at the operated level. Imaging should be presented only after full de-identification.",
+      "Postoperative radiographs demonstrated L4-L5 interbody fusion and posterior fixation. Postoperative MRI demonstrated decompression at L4-L5. Imaging should be presented only after full de-identification.",
     educationalPoint:
       "This case illustrates surgical decision-making in degenerative spondylolisthesis with foraminal stenosis and objective neurologic deficit. In UBE-TLIF, the rationale for fusion should be established first, based on instability, foraminal stenosis, neural compression, and neurologic findings. When fusion is performed in a spinal anesthesia environment, efficient operative workflow, precise surgical targeting, and reduction of unnecessary operative time may be important technical considerations. This should be presented as a technical teaching point rather than a general claim that all fusion surgery should be performed under spinal anesthesia.",
     ...caseImageData.case02

@@ -95,7 +95,7 @@ export const caseImageData = {
         height: 861
       },
       {
-        src: "/cases/case-02/preop-mri-sagittal.webp",
+        src: "/cases/case-02/preop-mri-sagittal-masked.webp",
         type: "preoperative",
         caption:
           "De-identified preoperative sagittal MRI demonstrating L4-L5 degenerative pathology.",
@@ -105,7 +105,7 @@ export const caseImageData = {
         height: 856
       },
       {
-        src: "/cases/case-02/preop-mri-axial.webp",
+        src: "/cases/case-02/preop-mri-axial-masked.webp",
         type: "preoperative",
         caption:
           "De-identified preoperative axial MRI demonstrating foraminal stenosis and neural compression.",
@@ -138,7 +138,7 @@ export const caseImageData = {
         src: "/cases/case-02/postop-mri-axial.webp",
         type: "postoperative",
         caption:
-          "De-identified postoperative axial MRI after decompression at the operated level.",
+          "De-identified postoperative axial MRI after decompression at L4-L5.",
         alt:
           "De-identified postoperative axial lumbar MRI after UBE-TLIF.",
         width: 1779,
