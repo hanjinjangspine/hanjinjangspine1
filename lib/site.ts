@@ -26,9 +26,9 @@ export const siteConfig = {
   professionalAppointments: [
     "Department Chief, Sooncheon Jungang Hospital",
     "Director, Bareun Hospital",
-    "Director, Spine Center, Seoul Chuk Hospital",
+    "Neurosurgeon, Spine Center, Seoul Chuk Hospital",
     "Director, Spine Endoscopy Center, Seran Hospital",
-    "Vice President of Medical Affairs, Myongju Hospital",
+    "Director, Spine Center, and Vice President of Medical Affairs, Myongju Hospital",
     "Founder and Chief Director, New Standard Hospital"
   ],
   officialKoreanProfile: {
