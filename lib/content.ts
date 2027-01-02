@@ -774,7 +774,8 @@ export const academicPresentationRecords: AcademicPresentationRecord[] = [
     ],
     educationalSummary:
       "This presentation reviewed treatment considerations for selected low-grade degenerative lumbar spondylolisthesis and discussed decompression, fusion indications, minimally invasive decompression, and UBE-TLIF as a technical option. The presentation emphasized that unstable or high-grade spondylolisthesis requires careful consideration of fusion, while selected low-grade cases may be discussed in the context of decompressive strategies.",
-    status: "Presentation material on file.",
+    status:
+      "Listed as a free paper in the official programme of the Korean Research Society of Endoscopic Spine Surgery (KOSESS) 2019 Spring Meeting, Seoul, 10 March 2019. Programme title: \"The Consideration of UBE Versus Open Decompression of Degenerative Spondylolisthesis\" (Session 1; affiliation at the time: Seoul Chuk Hospital).",
     focusTerms: [
       "Degenerative lumbar spondylolisthesis",
       "Grade 1 spondylolisthesis",
